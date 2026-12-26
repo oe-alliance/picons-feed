@@ -23,12 +23,12 @@ jobs:
           mkdir Rel
           touch ./Rel/.nojekyll
           cp ./feed/* ./Rel/
-#      - name: Fetch additional IPKs
-#        run: |
-#          TMPDIR=$(mktemp -d)
-#          git clone --depth 1 https://github.com/oe-alliance/picon-packages.git "$TMPDIR"
-#          find "$TMPDIR" -type f -name '*.ipk' -exec cp {} ./Rel/ \;
-#          rm -rf "$TMPDIR"
+      - name: Fetch additional IPKs
+        run: |
+          TMPDIR=$(mktemp -d)
+          git clone --depth 1 https://github.com/oe-alliance/picon-packages.git "$TMPDIR"
+          find "$TMPDIR" -type f -name '*.ipk' -exec cp {} ./Rel/ \;
+          rm -rf "$TMPDIR"
       - name: Fetch openpicons
         run: |
           cd ./Rel/
